@@ -54,7 +54,7 @@ function bootConfig() {
 }
 function viewer() {
   const l=line(), d=designs[l.design], model=!!d.dimensions;
-  return '<div class="visual"><canvas id="model" width="900" height="590" tabindex="0" role="img" aria-label="'+t('Modèle rotatif. Utilisez les flèches pour tourner.','موديل كيدور. استعمل السهام باش تدوّر.')+'"></canvas><div class="visual-tag"><i></i>'+t('APERÇU INTERACTIF','معاينة تفاعلية')+'</div>'+
+  return '<div class="visual"><canvas id="model" width="900" height="590" tabindex="0" role="img" aria-label="'+t('Modèle rotatif. Utilisez les flèches pour tourner.','موديل كيدور. استعمل السهام باش تدوّر.')+'"></canvas><div class="visual-tag"><i></i>'+t('Aperçu interactif','معاينة تفاعلية')+'</div>'+
   (model?'<div class="views" aria-label="'+t('Vues du modèle','زوايا الموديل')+'">'+[['orbit',t('3D','3D')],['front',t('Face','قدّام')],['side',t('Profil','جنب')]].map(([key,label])=>selector('view',key,label,'',view.mode,'')).join('')+'</div>':'')+
   '<div class="visual-label"><strong>'+pick(d.name)+'</strong><small>'+pick(d.type)+(model?' <bdi>· '+l.w/10+' × '+l.h/10+' cm</bdi>':'')+'</small></div>'+
   (model?'<div class="view-tools">'+[['rotate',t('Tourner','دوّر'),'rotate'],['in',t('Agrandir','كبّر'),'plus'],['out',t('Réduire','صغّر'),'minus'],['reset',t('Réinitialiser la vue','رجّع الزاوية'),'reset']].map(([act,label,symbol])=>button(act,'',symbol,'icon-btn','aria-label="'+label+'" title="'+label+'"')).join('')+'</div>':'')+'</div>'+
@@ -143,7 +143,7 @@ function render() {
     return;
   }
   const listed=path.startsWith('/i/') && catalogue.installations.find(item=>item.slug===path.split('/').pop());
-  main.innerHTML=title(t('CONFIGURATEUR SUR MESURE','كونفيگيراتور على القياس'),t('L’inox à vos mesures.','الاينوكس على قياسك.'),t('Visualisez vos fenêtres, portes et garde-corps sur mesure.','شوف الشراجم والبيبان والحواجز على قياسك.'))+
+  main.innerHTML=title(t('Configurateur sur mesure','كونفيگيراتور على القياس'),t('L’inox à vos mesures','الاينوكس على قياسك'),t('Visualisez vos fenêtres, portes et garde-corps sur mesure','شوف الشراجم والبيبان والحواجز على قياسك'))+
   (listed?.archived?'<p class="flash">'+t('Cette réalisation est archivée. Découvrez les modèles actuels.','هاد الخدمة تحفظات فالأرشيف. شوف الموديلات الحالية.')+'</p>':listed?.photo?'<div class="card card-body toolbar"><img class="preview-img" src="'+escape(listed.photo)+'" alt=""><div><h2>'+escape(listed.title)+'</h2>'+button('customize',t('Personnaliser ce modèle','بدّل هاد الموديل'),'arrow','button')+'</div></div>':'')+
   '<div class="workspace"><section class="visual-stack" aria-label="'+t('Aperçu','المعاينة')+'">'+viewer()+'</section><div class="configuration">'+configurator()+'</div><section class="card estimate"><div class="card-body" id="estimate"></div></section></div>'+gallery();
   renderEstimate();
