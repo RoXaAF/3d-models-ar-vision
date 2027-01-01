@@ -28,11 +28,11 @@ export async function renderWorkspace(node, context) {
 }
 function login() {
   const caption=env.studio?t('Atelier','الورشة'):t('Espace pro','فضاء المهنيين');
-  main.innerHTML=env.title('YASSINE INOX',caption,env.studio?t('Demandes, visites et devis.','الطلبات، الزيارات والدوفيات.'):t('Projets, spécifications et devis par organisation.','المشاريع، المواصفات والدوفيات حسب المؤسسة.'))+
+  main.innerHTML=env.title('Yassine Inox',caption,env.studio?t('Demandes, visites et devis.','الطلبات، الزيارات والدوفيات.'):t('Projets, spécifications et devis par organisation.','المشاريع، المواصفات والدوفيات حسب المؤسسة.'))+
     '<section class="card card-body statement slim"><h2>'+t('Connexion','الدخول')+'</h2><form id="login" class="stack">'+field('user',t('Identifiant','اسم المستخدم'),env.studio&&env.catalogue.demo?'atelier':'','required autocomplete="username"')+
     field('password',t('Mot de passe','كلمة السر'),'','type="password" required autocomplete="current-password"')+
     (env.catalogue.demo?'<p class="tiny">'+t('Comptes de démonstration','حسابات تجريبية')+' <bdi>'+ (env.studio?'atelier / atelier-demo':'studio / studio-demo · chantier / chantier-demo')+'</bdi></p>':'')+
-    status()+'<button type="submit" class="button dark">'+t('Se connecter','دخل')+'</button></form></section>';
+    status()+'<button type="submit" class="button">'+t('Se connecter','دخل')+'</button></form></section>';
   $('#login').addEventListener('submit',e=>{e.preventDefault();formTask(e.target,async()=>{await api('login',values(e.target));renderWorkspace(main,env);});});
 }
 function lineSummary(snapshot) {
@@ -48,7 +48,7 @@ async function renderShare() {
   try {capability=JSON.parse(localStorage.getItem('inox-receipt-'+key) || 'null')?.edit;}catch {}
   if(location.hash.startsWith('#edit=')) capability=location.hash.slice(6);
   const print=button('print',t('Imprimer / PDF','طبع / PDF'),'','button no-print');
-  main.innerHTML='<article class="statement slim"><div class="overline">YASSINE INOX</div><h1>'+translateType(result.number,q.kind)+'</h1><p><strong dir="ltr">'+safe(result.ref)+'</strong> · <bdi>'+safe(q.created.slice(0,10))+'</bdi> · '+stateName(result.status)+'</p>'+
+  main.innerHTML='<article class="statement slim"><div class="overline">Yassine Inox</div><h1>'+translateType(result.number,q.kind)+'</h1><p><strong dir="ltr">'+safe(result.ref)+'</strong> · <bdi>'+safe(q.created.slice(0,10))+'</bdi> · '+stateName(result.status)+'</p>'+
     (q.validUntil?'<p>'+t('Valable jusqu’au','صالح حتى')+' <bdi>'+safe(q.validUntil)+'</bdi></p>':'')+
     (q.demo?'<p class="flash">'+t('Document de démonstration','وثيقة تجريبية')+'</p>':'')+
     lineSummary(q)+rows(q)+(q.review?'<p>'+q.review+' '+t('lignes à chiffrer.','سطور باقين بلا ثمن.')+'</p>':'')+
@@ -129,7 +129,7 @@ function projectPanel(p) {
     (staff && !s.accepted?'<details open><summary>'+t('Mesures et devis ferme','القياسات والدوفي النهائي')+'</summary><form data-form="issue" class="stack"><div class="manage-data"><table><thead><tr><th>'+t('Pièce','البيت')+'</th><th>'+t('Modèle','الموديل')+'</th><th>'+t('Largeur cm','العرض سم')+'</th><th>'+t('Hauteur cm','العلو سم')+'</th><th>'+t('Qté','العدد')+'</th></tr></thead><tbody>'+measurements+'</tbody></table></div>'+
       checkbox('measured',t('Mesures sur place confirmées','تأكدات القياسات فالبلاصة'))+'<div class="fields fitting">'+amount('sell',t('Prix HT manuel (MAD)','الثمن اليدوي بلا ضريبة'))+amount('cost',t('Coût si sur étude (MAD)','التكلفة ديال الدراسة'))+'</div>'+
       checkbox('manual',t('Chiffrage manuel des lignes sur étude','تسعيرة يدوية للسطور اللي خاصها دراسة'))+checkbox('approveMargin',t('Approuver une marge sous le minimum','وافق على ربح ناقص على الحد'))+
-      status()+'<button class="button dark" type="submit">'+t('Émettre une révision ferme','صيفط دوفي نهائي')+'</button></form></details>':'')+
+      status()+'<button class="button" type="submit">'+t('Émettre une révision ferme','صيفط دوفي نهائي')+'</button></form></details>':'')+
     (staff && s.issued && !s.accepted?'<form data-form="accept" class="stack">'+checkbox('confirmed',t('Le client a accepté précisément cette révision','الزبون قبل هاد النسخة بالضبط'))+status()+
       '<button class="secondary" type="submit">'+t('Enregistrer l’acceptation','سجّل القبول')+' #'+s.issued+'</button></form>':'')+
     (staff && s.accepted?'<form data-form="complete" class="stack">'+amount('actualCost',t('Coût réel total (MAD)','التكلفة الحقيقية'),s.actualCost===undefined?'':s.actualCost/100)+status()+'<button class="secondary" type="submit">'+t('Enregistrer le chantier terminé','سجّل الخدمة سالات')+'</button></form>':'')+
@@ -206,7 +206,7 @@ async function renderData() {
   else if(tab==='installations') contents=installationTools();
   else if(tab==='report') contents=report();
   else contents=filters()+list();
-  main.innerHTML=env.title('YASSINE INOX',caption,lead)+'<div class="workspace-panel"><div class="toolbar">'+(env.studio?tabNames().map(([id,label])=>button('tab',label,'','secondary','data-id="'+id+'" aria-current="'+(tab===id?'page':'false')+'"')).join(''):'')+
+  main.innerHTML=env.title('Yassine Inox',caption,lead)+'<div class="workspace-panel"><div class="toolbar">'+(env.studio?tabNames().map(([id,label])=>button('tab',label,'','secondary','data-id="'+id+'" aria-current="'+(tab===id?'page':'false')+'"')).join(''):'')+
     button('logout',t('Se déconnecter','خرج'),'','quiet')+'</div>'+contents+'<p role="status" id="workspace-message"></p></div>';
   const canvas=$('[data-preview]');
   if(canvas){

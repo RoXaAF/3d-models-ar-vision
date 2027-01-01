@@ -17,7 +17,7 @@ export const icons = {
   compare:'M12 3v18M3 5h6v14H3zm12 0h6v14h-6z',arrow:'M4 12h15m-6-6 6 6-6 6',close:'M6 6l12 12M18 6 6 18',
   ruler:'M3 15L15 3l6 6L9 21zM7 11l3 3m1-7 3 3m1-7 3 3',check:'M4 12l5 5L20 6'
 };
-export const icon = name => '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+icons[name]+'"/></svg>';
+export const icon = name => '<svg class="'+(name==='arrow'?'icon-directional':'')+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="'+icons[name]+'"/></svg>';
 export async function api(path,data) {
   const response=await fetch('/api/'+path,data===undefined?undefined:{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)});
   const result=await response.json();
